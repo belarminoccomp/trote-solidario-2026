@@ -1,0 +1,389 @@
+CENTRO UNIVERSITÁRIO MUNICIPAL DE FRANCA - UNI-FACEF
+Disciplina: Algoritmos e Lógica de Programação II
+Aluno: Gabriel Belarmino Martins
+RA: ____________________
+Data: 19/09/2026
+
+TRABALHO 02 - RESPOSTAS
+
+============================================================
+QUESTÃO 1 - HIPOTENUSA
+============================================================
+
+programa
+{
+    inclua biblioteca Matematica --> mat
+
+    funcao real calcularHipotenusa(real a, real b)
+    {
+        retorne mat.raiz(a * a + b * b, 2)
+    }
+
+    funcao inicio()
+    {
+        real a, b
+
+        escreva("Digite o primeiro cateto: ")
+        leia(a)
+
+        escreva("Digite o segundo cateto: ")
+        leia(b)
+
+        escreva("Hipotenusa: ", calcularHipotenusa(a, b))
+    }
+}
+
+Justificativa: a função aplica o Teorema de Pitágoras. Primeiro soma os
+quadrados dos catetos e depois calcula a raiz quadrada do resultado.
+
+============================================================
+QUESTÃO 2 - VOLUME DO CILINDRO
+============================================================
+
+programa
+{
+    funcao real calcularVolume(real altura, real raio)
+    {
+        real pi = 3.14159
+        retorne pi * raio * raio * altura
+    }
+
+    funcao inicio()
+    {
+        real altura, raio
+
+        escreva("Digite a altura: ")
+        leia(altura)
+
+        escreva("Digite o raio: ")
+        leia(raio)
+
+        escreva("Volume: ", calcularVolume(altura, raio))
+    }
+}
+
+Justificativa: a função calcula o quadrado do raio e aplica a fórmula
+volume = pi * raio² * altura.
+
+============================================================
+QUESTÃO 3 - CLASSIFICAÇÃO DO TRIÂNGULO
+============================================================
+
+programa
+{
+    funcao logico formaTriangulo(real a, real b, real c)
+    {
+        retorne a < b + c e b < a + c e c < a + b
+    }
+
+    funcao cadeia descobrirTipo(real a, real b, real c)
+    {
+        se (a == b e b == c)
+        {
+            retorne "Equilátero"
+        }
+        senao se (a == b ou a == c ou b == c)
+        {
+            retorne "Isósceles"
+        }
+
+        retorne "Escaleno"
+    }
+
+    funcao inicio()
+    {
+        real a, b, c
+
+        faca
+        {
+            escreva("Digite os três lados: ")
+            leia(a, b, c)
+
+            se (a <= 0 ou b <= 0 ou c <= 0)
+            {
+                escreva("Os valores precisam ser maiores que zero.\n")
+            }
+        }
+        enquanto (a <= 0 ou b <= 0 ou c <= 0)
+
+        se (formaTriangulo(a, b, c))
+        {
+            escreva("Tipo: ", descobrirTipo(a, b, c))
+        }
+        senao
+        {
+            escreva("Os lados não formam um triângulo.")
+        }
+    }
+}
+
+Justificativa: primeiro são validados valores maiores que zero. Depois é
+aplicada a desigualdade triangular. Se o triângulo existir, seus lados são
+comparados para descobrir se ele é equilátero, isósceles ou escaleno.
+
+============================================================
+QUESTÃO 4 - FUNÇÕES COM VETOR
+============================================================
+
+programa
+{
+    funcao vazio imprimirNormal(real v[], inteiro tamanho)
+    {
+        inteiro i
+
+        para (i = 0; i < tamanho; i++)
+        {
+            escreva(v[i], " ")
+        }
+        escreva("\n")
+    }
+
+    funcao vazio imprimirInverso(real v[], inteiro tamanho)
+    {
+        inteiro i
+
+        para (i = tamanho - 1; i >= 0; i--)
+        {
+            escreva(v[i], " ")
+        }
+        escreva("\n")
+    }
+
+    funcao real calcularMedia(real v[], inteiro tamanho)
+    {
+        inteiro i
+        real soma = 0
+
+        para (i = 0; i < tamanho; i++)
+        {
+            soma = soma + v[i]
+        }
+
+        retorne soma / tamanho
+    }
+
+    funcao inicio()
+    {
+        real v[5]
+        inteiro i
+
+        para (i = 0; i < 5; i++)
+        {
+            escreva("Digite V[", i, "]: ")
+            leia(v[i])
+        }
+
+        escreva("Normal: ")
+        imprimirNormal(v, 5)
+
+        escreva("Inverso: ")
+        imprimirInverso(v, 5)
+
+        escreva("Média: ", calcularMedia(v, 5))
+    }
+}
+
+Justificativa: o vetor é percorrido do primeiro ao último índice para a
+impressão normal e do último ao primeiro para a inversa. A média é calculada
+pela soma dos valores dividida pela quantidade de elementos.
+
+============================================================
+QUESTÃO 5 - FUNÇÕES COM MATRIZ 3 X 3
+============================================================
+
+programa
+{
+    funcao vazio imprimirMatriz(inteiro m[][])
+    {
+        inteiro i, j
+
+        para (i = 0; i < 3; i++)
+        {
+            para (j = 0; j < 3; j++)
+            {
+                escreva(m[i][j], "\t")
+            }
+            escreva("\n")
+        }
+    }
+
+    funcao inteiro somarElementos(inteiro m[][])
+    {
+        inteiro i, j, soma = 0
+
+        para (i = 0; i < 3; i++)
+        {
+            para (j = 0; j < 3; j++)
+            {
+                soma = soma + m[i][j]
+            }
+        }
+
+        retorne soma
+    }
+
+    funcao inteiro encontrarMaior(inteiro m[][])
+    {
+        inteiro i, j
+        inteiro maior = m[0][0]
+
+        para (i = 0; i < 3; i++)
+        {
+            para (j = 0; j < 3; j++)
+            {
+                se (m[i][j] > maior)
+                {
+                    maior = m[i][j]
+                }
+            }
+        }
+
+        retorne maior
+    }
+
+    funcao real calcularMedia(inteiro m[][])
+    {
+        retorne somarElementos(m) / 9.0
+    }
+
+    funcao inicio()
+    {
+        inteiro m[3][3]
+        inteiro i, j
+
+        para (i = 0; i < 3; i++)
+        {
+            para (j = 0; j < 3; j++)
+            {
+                escreva("Digite M[", i, "][", j, "]: ")
+                leia(m[i][j])
+            }
+        }
+
+        escreva("\nMatriz:\n")
+        imprimirMatriz(m)
+        escreva("Soma: ", somarElementos(m), "\n")
+        escreva("Maior: ", encontrarMaior(m), "\n")
+        escreva("Média: ", calcularMedia(m))
+    }
+}
+
+Justificativa: dois laços percorrem as linhas e colunas. Uma função imprime,
+outra acumula a soma, outra compara os valores para encontrar o maior e a
+última divide a soma pelos nove elementos.
+
+============================================================
+QUESTÃO 6 - MATRIZ TRANSPOSTA 4 X 4
+============================================================
+
+programa
+{
+    funcao vazio lerMatriz(inteiro m[][])
+    {
+        inteiro i, j
+
+        para (i = 0; i < 4; i++)
+        {
+            para (j = 0; j < 4; j++)
+            {
+                escreva("Digite M[", i, "][", j, "]: ")
+                leia(m[i][j])
+            }
+        }
+    }
+
+    funcao vazio criarTransposta(inteiro original[][], inteiro transposta[][])
+    {
+        inteiro i, j
+
+        para (i = 0; i < 4; i++)
+        {
+            para (j = 0; j < 4; j++)
+            {
+                transposta[j][i] = original[i][j]
+            }
+        }
+    }
+
+    funcao vazio imprimirMatriz(inteiro m[][])
+    {
+        inteiro i, j
+
+        para (i = 0; i < 4; i++)
+        {
+            para (j = 0; j < 4; j++)
+            {
+                escreva(m[i][j], "\t")
+            }
+            escreva("\n")
+        }
+    }
+
+    funcao inicio()
+    {
+        inteiro matriz[4][4]
+        inteiro transposta[4][4]
+
+        lerMatriz(matriz)
+        criarTransposta(matriz, transposta)
+
+        escreva("\nMatriz original:\n")
+        imprimirMatriz(matriz)
+
+        escreva("\nMatriz transposta:\n")
+        imprimirMatriz(transposta)
+    }
+}
+
+Justificativa: a transposta é criada trocando linha por coluna. Assim, cada
+elemento original[i][j] é armazenado em transposta[j][i].
+
+============================================================
+QUESTÃO 7 - DISCREPÂNCIA E VARIÂNCIA
+============================================================
+
+programa
+{
+    funcao inicio()
+    {
+        real acertos[11] = {8, 4, 6, 10, 9, 7, 8, 12, 5, 8, 3}
+        real discrepancias[11]
+        real quadrados[11]
+
+        real soma = 0
+        real media
+        real variancia = 0
+        inteiro i
+
+        para (i = 0; i < 11; i++)
+        {
+            soma = soma + acertos[i]
+        }
+
+        media = soma / 11.0
+
+        para (i = 0; i < 11; i++)
+        {
+            discrepancias[i] = acertos[i] - media
+            quadrados[i] = discrepancias[i] * discrepancias[i]
+            variancia = variancia + quadrados[i]
+        }
+
+        escreva("Média: ", media, "\n")
+        escreva("Variância solicitada: ", variancia, "\n\n")
+        escreva("Jogador\tAcertos\tDiscrepância\tQuadrado\n")
+
+        para (i = 0; i < 11; i++)
+        {
+            escreva(i + 1, "\t", acertos[i], "\t",
+                    discrepancias[i], "\t", quadrados[i], "\n")
+        }
+    }
+}
+
+Justificativa: os acertos são somados e divididos por 11 para calcular a
+média. Depois é calculada a discrepância Xi - M, seu quadrado e a soma dos
+quadrados, conforme solicitado no enunciado.
+
+Resultados: soma = 80, média aproximada = 7,2727 e soma dos quadrados das
+discrepâncias = 70,1818.

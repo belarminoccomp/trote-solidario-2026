@@ -1,0 +1,346 @@
+CENTRO UNIVERSITÁRIO MUNICIPAL DE FRANCA UNI-FACEF
+Curso: Ciência da Computação e Sistemas de Informação
+Disciplina: Algoritmos e Lógica de Programação II
+Trabalho 01 - Respostas (sintaxe portugol.dev)
+
+Observações gerais sobre as escolhas feitas:
+- Sem uso de "++" ou "+=" (não suportados neste ambiente); incremento sempre como "i = i + 1".
+- Raiz quadrada via "mat.potencia(x, 0.5)", com "inclua biblioteca Matematica" no topo do arquivo.
+- Índices de vetor/matriz começam em 0.
+
+
+// =====================================================================
+// QUESTÃO 1
+// Matriz 5x4 de alunos: matrícula, média das provas, média dos trabalhos,
+// nota final. Lê as 3 primeiras colunas, calcula a 4ª, imprime a matrícula
+// do maior nota final e a média aritmética das notas finais.
+// =====================================================================
+
+programa {
+    funcao inicio() {
+        inteiro matriz[5][4]
+        inteiro linha
+        inteiro maiorNota, matriculaMaior, somaNotas
+        real mediaNotas
+
+        para (linha = 0; linha < 5; linha = linha + 1) {
+            escreva("--- Aluno " + (linha + 1) + " ---\n")
+            escreva("Numero de matricula: ")
+            leia(matriz[linha][0])
+            escreva("Media das provas: ")
+            leia(matriz[linha][1])
+            escreva("Media dos trabalhos: ")
+            leia(matriz[linha][2])
+
+            matriz[linha][3] = matriz[linha][1] + matriz[linha][2]
+        }
+
+        maiorNota = matriz[0][3]
+        matriculaMaior = matriz[0][0]
+        somaNotas = 0
+
+        para (linha = 0; linha < 5; linha = linha + 1) {
+            somaNotas = somaNotas + matriz[linha][3]
+
+            se (matriz[linha][3] > maiorNota) {
+                maiorNota = matriz[linha][3]
+                matriculaMaior = matriz[linha][0]
+            }
+        }
+
+        mediaNotas = somaNotas / 5.0
+
+        escreva("\nMatricula do aluno com maior nota final: " + matriculaMaior + "\n")
+        escreva("Media aritmetica das notas finais: " + mediaNotas + "\n")
+    }
+}
+
+
+// =====================================================================
+// QUESTÃO 2
+// Dois vetores reais de 5 elementos, produto escalar entre eles.
+// =====================================================================
+
+programa {
+    funcao inicio() {
+        real x[5], y[5]
+        inteiro i
+        real produtoEscalar
+
+        para (i = 0; i < 5; i = i + 1) {
+            escreva("Digite o elemento " + (i + 1) + " do vetor X: ")
+            leia(x[i])
+        }
+
+        para (i = 0; i < 5; i = i + 1) {
+            escreva("Digite o elemento " + (i + 1) + " do vetor Y: ")
+            leia(y[i])
+        }
+
+        produtoEscalar = 0
+        para (i = 0; i < 5; i = i + 1) {
+            produtoEscalar = produtoEscalar + (x[i] * y[i])
+        }
+
+        escreva("\nVetor X: ")
+        para (i = 0; i < 5; i = i + 1) {
+            escreva(x[i] + " ")
+        }
+
+        escreva("\nVetor Y: ")
+        para (i = 0; i < 5; i = i + 1) {
+            escreva(y[i] + " ")
+        }
+
+        escreva("\nProduto escalar: " + produtoEscalar + "\n")
+    }
+}
+
+
+// =====================================================================
+// QUESTÃO 3
+// Vetor v[8], lê posições X e Y (0 a 7, com validação), soma v[X] + v[Y].
+// =====================================================================
+
+programa {
+    funcao inicio() {
+        inteiro v[8]
+        inteiro i, x, y, soma
+
+        para (i = 0; i < 8; i = i + 1) {
+            escreva("Digite o valor " + (i + 1) + " do vetor: ")
+            leia(v[i])
+        }
+
+        escreva("Digite a posicao X (0 a 7): ")
+        leia(x)
+        enquanto (x < 0 ou x > 7) {
+            escreva("Posicao invalida!\n")
+            escreva("Digite a posicao X (0 a 7): ")
+            leia(x)
+        }
+
+        escreva("Digite a posicao Y (0 a 7): ")
+        leia(y)
+        enquanto (y < 0 ou y > 7) {
+            escreva("Posicao invalida!\n")
+            escreva("Digite a posicao Y (0 a 7): ")
+            leia(y)
+        }
+
+        soma = v[x] + v[y]
+
+        escreva("\nA soma de v[" + x + "] e v[" + y + "] e = " + soma + "\n")
+    }
+}
+
+
+// =====================================================================
+// QUESTÃO 4
+// Desvio padrão de um vetor real de 10 números.
+// =====================================================================
+
+inclua biblioteca Matematica --> apelido mat
+
+programa {
+    funcao inicio() {
+        real v[10]
+        inteiro i
+        real soma, media, somaQuadrados, desvioPadrao
+
+        para (i = 0; i < 10; i = i + 1) {
+            escreva("Digite o elemento " + (i + 1) + " do vetor V: ")
+            leia(v[i])
+        }
+
+        soma = 0
+        para (i = 0; i < 10; i = i + 1) {
+            soma = soma + v[i]
+        }
+        media = soma / 10.0
+
+        somaQuadrados = 0
+        para (i = 0; i < 10; i = i + 1) {
+            somaQuadrados = somaQuadrados + (v[i] - media) * (v[i] - media)
+        }
+
+        desvioPadrao = mat.potencia(somaQuadrados / 9.0, 0.5)
+
+        escreva("\nMedia do vetor: " + media + "\n")
+        escreva("Desvio padrao: " + desvioPadrao + "\n")
+    }
+}
+
+
+// =====================================================================
+// QUESTÃO 5
+// Dois vetores inteiros x e y (5 elementos, sem repetidos): soma, produto,
+// diferenca (elementos de x que nao estao em y) e intersecao.
+// =====================================================================
+
+programa {
+    funcao inicio() {
+        inteiro x[5], y[5]
+        inteiro soma[5], produto[5]
+        inteiro diferenca[5], intersecao[5]
+        inteiro i, j, qtdDiferenca, qtdIntersecao
+        logico encontrado
+
+        para (i = 0; i < 5; i = i + 1) {
+            escreva("Digite o elemento " + (i + 1) + " do vetor X: ")
+            leia(x[i])
+        }
+
+        para (i = 0; i < 5; i = i + 1) {
+            escreva("Digite o elemento " + (i + 1) + " do vetor Y: ")
+            leia(y[i])
+        }
+
+        // a. Soma
+        para (i = 0; i < 5; i = i + 1) {
+            soma[i] = x[i] + y[i]
+        }
+
+        // b. Produto
+        para (i = 0; i < 5; i = i + 1) {
+            produto[i] = x[i] * y[i]
+        }
+
+        // c. Diferenca: elementos de x que nao existem em y
+        qtdDiferenca = 0
+        para (i = 0; i < 5; i = i + 1) {
+            encontrado = falso
+            para (j = 0; j < 5; j = j + 1) {
+                se (x[i] == y[j]) {
+                    encontrado = verdadeiro
+                }
+            }
+            se (encontrado == falso) {
+                diferenca[qtdDiferenca] = x[i]
+                qtdDiferenca = qtdDiferenca + 1
+            }
+        }
+
+        // d. Intersecao: elementos presentes nos dois vetores
+        qtdIntersecao = 0
+        para (i = 0; i < 5; i = i + 1) {
+            encontrado = falso
+            para (j = 0; j < 5; j = j + 1) {
+                se (x[i] == y[j]) {
+                    encontrado = verdadeiro
+                }
+            }
+            se (encontrado == verdadeiro) {
+                intersecao[qtdIntersecao] = x[i]
+                qtdIntersecao = qtdIntersecao + 1
+            }
+        }
+
+        escreva("\nVetor soma: ")
+        para (i = 0; i < 5; i = i + 1) {
+            escreva(soma[i] + " ")
+        }
+
+        escreva("\nVetor produto: ")
+        para (i = 0; i < 5; i = i + 1) {
+            escreva(produto[i] + " ")
+        }
+
+        escreva("\nDiferenca (X - Y): ")
+        para (i = 0; i < qtdDiferenca; i = i + 1) {
+            escreva(diferenca[i] + " ")
+        }
+
+        escreva("\nIntersecao (X e Y): ")
+        para (i = 0; i < qtdIntersecao; i = i + 1) {
+            escreva(intersecao[i] + " ")
+        }
+        escreva("\n")
+    }
+}
+
+
+// =====================================================================
+// QUESTÃO 6
+// Matriz 10x10 com A[i][j] definida por partes (i, j de 0 a 9).
+// =====================================================================
+
+programa {
+    funcao inicio() {
+        inteiro a[10][10]
+        inteiro i, j
+
+        para (i = 0; i < 10; i = i + 1) {
+            para (j = 0; j < 10; j = j + 1) {
+                se (i < j) {
+                    a[i][j] = 2 * i + 7 * j - 2
+                } senao se (i == j) {
+                    a[i][j] = 3 * i * i - 1
+                } senao {
+                    a[i][j] = 4 * i * i * i - 5 * j * j + 1
+                }
+            }
+        }
+
+        escreva("Matriz gerada:\n")
+        para (i = 0; i < 10; i = i + 1) {
+            para (j = 0; j < 10; j = j + 1) {
+                escreva(a[i][j] + "\t")
+            }
+            escreva("\n")
+        }
+    }
+}
+
+
+// =====================================================================
+// QUESTÃO 7
+// Matriz 3x6 real. Soma das colunas impares (1,3,5 -> indices 0,2,4),
+// media da 2a e 4a colunas (indices 1,3), substitui a 6a coluna (indice 5)
+// pela soma das colunas 1 e 2 (indices 0,1), imprime a matriz modificada.
+// =====================================================================
+
+programa {
+    funcao inicio() {
+        real matriz[3][6]
+        inteiro linha, coluna
+        real somaImpares, somaSegundaQuarta, mediaSegundaQuarta
+
+        para (linha = 0; linha < 3; linha = linha + 1) {
+            para (coluna = 0; coluna < 6; coluna = coluna + 1) {
+                escreva("Elemento [" + (linha + 1) + "][" + (coluna + 1) + "]: ")
+                leia(matriz[linha][coluna])
+            }
+        }
+
+        // a. Soma dos elementos das colunas impares (1a, 3a e 5a -> indices 0, 2 e 4)
+        somaImpares = 0
+        para (linha = 0; linha < 3; linha = linha + 1) {
+            somaImpares = somaImpares + matriz[linha][0] + matriz[linha][2] + matriz[linha][4]
+        }
+
+        // b. Media aritmetica dos elementos da 2a e 4a colunas (indices 1 e 3)
+        somaSegundaQuarta = 0
+        para (linha = 0; linha < 3; linha = linha + 1) {
+            somaSegundaQuarta = somaSegundaQuarta + matriz[linha][1] + matriz[linha][3]
+        }
+        mediaSegundaQuarta = somaSegundaQuarta / 6.0
+
+        // c. Substitui a 6a coluna (indice 5) pela soma das colunas 1 e 2 (indices 0 e 1)
+        para (linha = 0; linha < 3; linha = linha + 1) {
+            matriz[linha][5] = matriz[linha][0] + matriz[linha][1]
+        }
+
+        escreva("\nSoma das colunas impares: " + somaImpares + "\n")
+        escreva("Media da 2a e 4a colunas: " + mediaSegundaQuarta + "\n")
+
+        // d. Imprime a matriz modificada
+        escreva("\nMatriz modificada:\n")
+        para (linha = 0; linha < 3; linha = linha + 1) {
+            para (coluna = 0; coluna < 6; coluna = coluna + 1) {
+                escreva(matriz[linha][coluna] + "\t")
+            }
+            escreva("\n")
+        }
+    }
+}
